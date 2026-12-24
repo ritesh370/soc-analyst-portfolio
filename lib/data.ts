@@ -1,0 +1,3 @@
+import {createClient,supabaseConfigured} from './supabase/server'; import {seedPosts} from './seed'; import type {Post,PostType} from './types';
+export async function getPublished(type?:PostType):Promise<Post[]>{if(!supabaseConfigured())return seedPosts.filter(p=>!type||p.type===type);const sb=await createClient();let q=sb.from('posts').select('*').or(`status.eq.published,and(status.eq.scheduled,scheduled_for.lte.${new Date().toISOString()})`).order('published_at',{ascending:false});if(type)q=q.eq('type',type);const {data,error}=await q;if(error||!data?.length)return seedPosts.filter(p=>!type||p.type===type);return data as Post[]}
+export async function getPost(slug:string){const posts=await getPublished();return posts.find(p=>p.slug===slug)||null}
