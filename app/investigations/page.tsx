@@ -1,0 +1,3 @@
+import {getPublished} from '@/lib/data'; import {INVESTIGATION_CATEGORIES} from '@/lib/types'; import Explorer from '@/components/Explorer';
+export const metadata={title:'Investigations',description:'Investigations by Ritesh Sharma, aspiring SOC analyst.'};
+export default async function Page(){const posts=await getPublished('investigation');return <section className="max-w-6xl mx-auto px-4 pt-12"><h1 className="text-4xl font-bold mb-3">Investigations</h1><p className="text-slate-400 mb-8">Search and filter published write-ups.</p><Explorer posts={posts} categories={INVESTIGATION_CATEGORIES}/></section>}
