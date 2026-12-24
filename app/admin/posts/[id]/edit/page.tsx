@@ -1,0 +1,2 @@
+import {redirect,notFound} from 'next/navigation'; import {requireOwner} from '@/lib/auth'; import Editor from '@/components/Editor'; import type {Post} from '@/lib/types';
+export const dynamic='force-dynamic'; export default async function Edit({params}:{params:Promise<{id:string}>}){const auth=await requireOwner();if(!auth)redirect('/admin/login');const {id}=await params;const {data}=await auth.sb.from('posts').select('*').eq('id',id).single();if(!data)notFound();return <Editor initial={data as Post}/>}
