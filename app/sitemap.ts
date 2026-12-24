@@ -1,0 +1,2 @@
+import type {MetadataRoute} from 'next'; import {getPublished} from '@/lib/data';
+export default async function sitemap():Promise<MetadataRoute.Sitemap>{const base=process.env.NEXT_PUBLIC_SITE_URL||'http://localhost:3000';const posts=await getPublished();return [{url:base},{url:`${base}/investigations`},{url:`${base}/blog`},{url:`${base}/projects`},{url:`${base}/about`},{url:`${base}/contact`},...posts.map(p=>({url:`${base}/posts/${p.slug}`,lastModified:p.updated_at}))]}
